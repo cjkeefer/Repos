@@ -7,6 +7,8 @@ import json
 import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext
 import threading
+import subprocess
+import sys
 
 
 @click.group()
@@ -227,6 +229,23 @@ def add_notes(filepath: str, bank: str, output: str, save_db: bool, db_path: str
     
     except Exception as e:
         click.secho(f"✗ Error: {str(e)}", fg='red', bold=True)
+
+
+@cli.command()
+def webui():
+    """Launch the web dashboard for browsing transactions."""
+    launch_webui()
+
+
+def launch_webui():
+    root = Path(__file__).resolve().parents[1]
+    webapp_path = root / "webapp" / "app.py"
+    if not webapp_path.exists():
+        click.secho(f"✗ Web app file not found: {webapp_path}", fg='red', bold=True)
+        return
+
+    click.secho("Starting web dashboard...", fg='green')
+    subprocess.run([sys.executable, str(webapp_path)], check=False)
 
 
 @cli.command()

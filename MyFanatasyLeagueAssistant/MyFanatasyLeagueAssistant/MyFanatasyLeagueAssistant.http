@@ -1,0 +1,6 @@
+@MyFanatasyLeagueAssistant_HostAddress = http://localhost:5145
+
+GET {{MyFanatasyLeagueAssistant_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -54,6 +54,12 @@ python main.py import_csv data.csv --validate --summary
 python main.py import_csv data.csv --categorize --save-db --db-path bank_transactions.db
 ```
 
+### Run the CRUD web dashboard
+
+```bash
+python main.py webui
+```
+
 ### Specify bank type
 
 ```bash
